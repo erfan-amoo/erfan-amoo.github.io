@@ -40,6 +40,7 @@ code { padding: 2px 5px; background: var(--soft); border-radius: 3px; }
 .portrait {
   width: 100%;
   max-width: 240px;
+  aspect-ratio: 1 / 1;
   margin: 0 auto 28px;
   overflow: hidden;
   border-radius: 4px;
@@ -48,9 +49,10 @@ code { padding: 2px 5px; background: var(--soft); border-radius: 3px; }
 .portrait img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: initial;
+  height: 100%;
+  object-fit: cover;
   object-position: center;
+  transform: scale(1.18);
 }
 .portrait-fallback {
   display: none;
