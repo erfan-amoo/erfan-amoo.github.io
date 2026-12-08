@@ -1,23 +1,42 @@
 # Mohammad Erfan Amoo — Personal Website
 
-A minimal academic and professional website designed for GitHub Pages.
+A minimalist academic and professional website for GitHub Pages.
 
-## Publish with GitHub Pages
+## Upload / update the website
 
-1. Create a **public** GitHub repository named exactly `erfan-amoo.github.io`.
-2. Upload `index.html` and `style.css` to the repository root.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. After GitHub Pages finishes deploying, visit https://erfan-amoo.github.io.
+If the repository `erfan-amoo.github.io` already exists:
 
-## Before publishing
+1. Download and extract this ZIP on your computer.
+2. Open the extracted folder.
+3. In your GitHub repository, choose **Add file → Upload files**.
+4. Upload the updated `index.html`, `style.css`, and the entire `assets` folder.
+5. When GitHub asks whether to replace existing files, keep the new versions.
+6. Add a commit message such as `Update personal website` and commit to `main`.
 
-- Replace `YOUR_EMAIL@example.com` in `index.html` with the email address you want to make public.
-- Replace the generic LinkedIn URL with your profile URL, or remove that link.
-- Add your CV as `assets/Erfan_Amoo_CV.pdf` (create an `assets` folder).
-- Check the education, thesis, project, and award descriptions for accuracy.
-- The site currently uses a Google Fonts import; it will fall back to system fonts if Google Fonts is unavailable.
+Do not upload the outer ZIP itself as the website. GitHub Pages needs the extracted files.
 
-## Update later
+## Add your CV
 
-Edit `index.html` for text and links. Edit `style.css` for colors, spacing, and layout. Commit the changes to the `main` branch; GitHub Pages will publish them.
+Put your CV PDF inside `assets` and name it exactly:
+
+`Erfan_Amoo_CV.pdf`
+
+The existing Download CV link points to `assets/Erfan_Amoo_CV.pdf`.
+
+## Add your portrait
+
+Put a portrait photo inside `assets` and name it exactly:
+
+`profile.jpg`
+
+The photo appears in the profile card on the homepage. A clear, vertical head-and-shoulders JPG works well. The layout crops it to fit a 4:5 portrait frame. If the file is not present, the site displays an initials fallback.
+
+## Publish
+
+The repository should be named `erfan-amoo.github.io`. In **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages republishes changes after each commit.
+
+Website URL: https://erfan-amoo.github.io
+
+## Contact details
+
+The site currently displays the email and LinkedIn links from your CV. Your phone number is intentionally omitted.
