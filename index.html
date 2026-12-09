@@ -28,6 +28,9 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Mohammad Erfan Amoo",
+    "givenName": "Mohammad Erfan",
+    "familyName": "Amoo",
+    "alternateName": "Erfan Amoo",
     "url": "https://erfan-amoo.github.io/",
     "email": "mailto:erf.amoo@gmail.com",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Sharif University of Technology" },
@@ -41,9 +44,10 @@
 
   <header class="top">
     <div class="wrap top-in">
-      <a class="mark" href="#top">Erfan Amoo</a>
+      <a class="mark" href="#top">Mohammad Erfan Amoo</a>
       <nav aria-label="Sections">
         <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#honors">Honors</a>
         <a href="#teaching">Teaching</a>
@@ -58,7 +62,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 id="name"><span>Mohammad</span> <span>Erfan Amoo</span></h1>
+            <h1 id="name"><span>Mohammad Erfan</span> <span>Amoo</span></h1>
             <p class="statement">I study how to make good decisions when the outcome is uncertain.</p>
             <p class="descriptor">Undergraduate student in Industrial Engineering and Computer Science at Sharif University of Technology. Graduating January 2027 and applying to graduate programs.</p>
             <div class="actions">
@@ -93,11 +97,24 @@
             <li><i class="sw sw-pt"></i>Evaluation</li>
             <li><i class="sw sw-next"></i>Next best point</li>
           </ul>
-          <figcaption id="fig1-caption"><strong>Figure 1.</strong> Finding the best setting of one parameter when every evaluation is costly. Click the plot to evaluate the objective at that point, or let the model choose. The objective is illustrative, not real data. It is a miniature of the method behind my thesis, described below.</figcaption>
+          <figcaption id="fig1-caption"><strong>Figure 1.</strong> Finding the best setting of one parameter when every evaluation is costly. Click the plot to evaluate the objective at that point, or let the model choose. The objective is illustrative, not real data. It is a one-parameter miniature of the problem in my thesis.</figcaption>
         </figure>
 
+        <details class="how">
+          <summary>How this figure relates to my thesis</summary>
+          <p>My thesis asks which parameter settings a trading strategy should use, and how that choice should change with market conditions. Testing a setting is costly: simulations on historical data are only an approximation, and live trading gives limited feedback. So every evaluation has to count.</p>
+          <p>Bayesian optimization is a standard way to spend evaluations wisely. It fits a model to the settings tried so far, then tests next where the model expects a good result or is unsure. The figure uses a Gaussian process as that model. The orange curve is its estimate plus twice its uncertainty, and the next point is where that curve peaks.</p>
+          <dl class="map">
+            <div><dt>Parameter value</dt><dd>One adjustable setting of a trading strategy.</dd></div>
+            <div><dt>Performance</dt><dd>The return that setting earns. Here it is a made-up curve with noise. In the thesis, returns come from simulations and from live trading.</dd></div>
+            <div><dt>Evaluation</dt><dd>One test of a setting, simulated or live.</dd></div>
+            <div><dt>Shaded band</dt><dd>How unsure the model is. It narrows around settings already tested.</dd></div>
+          </dl>
+          <p><strong>What the figure leaves out.</strong> It has one parameter, and the best setting never changes. In my thesis the best setting depends on market conditions, for example volatility, which is the contextual part. I am also exploring how to combine many simulated results with a few live observations, using contextual Bayesian optimization and contextual bandit methods.</p>
+        </details>
+
         <dl class="facts">
-          <div><dt>Overall GPA</dt><dd>19.33<span> / 20</span></dd></div>
+          <div><dt>Overall GPA (department average for my class: 16.18)</dt><dd>19.33<span> / 20</span></dd></div>
           <div><dt>Rank in Industrial Engineering</dt><dd>2nd<span> of 82</span></dd></div>
           <div><dt>National Industrial Engineering Olympiad, 2025</dt><dd>Silver medal</dd></div>
         </dl>
@@ -117,8 +134,9 @@
         <article class="entry is-featured">
           <div class="entry-main">
             <h3>Contextual Optimization of Algorithmic Trading Strategy Parameters</h3>
-            <p>How should the parameters of a trading strategy change with market conditions? This thesis investigates contextual optimization of those parameters, using Bayesian optimization and contextual bandit methods to combine simulation results from historical market data with limited feedback from live trading.</p>
-            <p class="methods"><strong>Methods</strong>Bayesian optimization, contextual bandits, simulation with historical market data</p>
+            <p>How should the parameters of a trading strategy change with market conditions? This thesis investigates contextual optimization of those parameters, exploring Bayesian optimization and contextual bandit methods to combine simulation results from historical market data with limited feedback from live trading. <a href="#plot">Figure 1</a> is a one-parameter version of this problem.</p>
+            <p><strong>Progress so far.</strong> I wrote Python scripts to collect, process, and analyze historical Iranian stock market data, including bid and ask quotes, volatility measures, and other market indicators. I used the data to simulate trading strategies under different parameter configurations, and developed XGBoost models to predict the returns associated with those configurations.</p>
+            <p class="methods"><strong>Methods</strong>Python, XGBoost, Bayesian optimization, contextual bandits, simulation on historical data</p>
             <!-- Add a link when you have one: <p class="methods"><strong>Read</strong><a href="assets/thesis-proposal.pdf">Thesis proposal (PDF)</a></p> -->
           </div>
           <div class="note">
@@ -126,29 +144,63 @@
             <p>Advisor: <a href="https://sina.sharif.edu/~eshghi" target="_blank" rel="noopener noreferrer">Prof. Kourosh Eshghi</a></p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="sec" id="projects" aria-labelledby="h-projects">
+      <div class="wrap">
+        <h2 id="h-projects">Projects</h2>
+
+        <h3 class="group">Optimization and modeling</h3>
 
         <article class="entry">
           <div class="entry-main">
-            <h3>System Dynamics Modeling of Migration in Developing Countries</h3>
+            <h4>Optimization of University Assignment Scheduling</h4>
+            <p>Formulated a mixed-integer linear programming (MILP) model to optimize assignment deadlines while considering student workload, fatigue, forgetting-curve effects, and instructors' scheduling requirements. Developed and solved the model for two different scenarios.</p>
+          </div>
+          <div class="note"><p>MILP</p></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h4>Cost Optimization of Solar Power Plant Operations</h4>
+            <p>Formulated and solved a MILP model to decide how much generated electricity to consume immediately and how much to store, while selecting solar panel tilt angles to minimize overall costs. Implemented the model in Python.</p>
+          </div>
+          <div class="note"><p>MILP, Python</p></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h4>Production Facility Layout Optimization</h4>
+            <p>Formulated a MILP model to find the optimal arrangement of workstations in a production facility, minimizing material-handling costs. The model accounted for workstation dimensions, material flows between workstations, aisle restrictions, and permissible workstation rotations.</p>
+          </div>
+          <div class="note"><p>MILP</p></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h4>System Dynamics Modeling of Migration in Developing Countries</h4>
             <p>Developed and simulated a system dynamics model to analyze migration processes in developing countries and investigate the behavior of the system over time.</p>
           </div>
           <div class="note"><p>System dynamics</p></div>
         </article>
 
+        <h3 class="group">Statistics and data</h3>
+
         <article class="entry">
           <div class="entry-main">
-            <h3>Factory Facility Layout Analysis and Improvement</h3>
-            <p>Conducted an on-site analysis of the facility layout at a manufacturing company specializing in foam products. Mapped the existing arrangement and developed recommendations to improve operational efficiency and reduce internal material transportation.</p>
+            <h4>Econometric Analysis of Air Pollution and Traffic Violations</h4>
+            <p>Estimated the effect of air pollution on speeding violations using OLS and 2SLS, with wind speed as an instrumental variable to address potential endogeneity.</p>
           </div>
-          <div class="note"><p>Facility layout</p></div>
+          <div class="note"><p>OLS, 2SLS</p></div>
         </article>
 
         <article class="entry">
           <div class="entry-main">
-            <h3>Econometric Analysis of Air Pollution and Traffic Violations</h3>
-            <p>Estimated the effect of air pollution on speeding violations using OLS and 2SLS, with wind speed as an instrumental variable to address potential endogeneity.</p>
+            <h4>Statistical Analysis of Election Turnout Anomalies</h4>
+            <p>Collected and integrated intercity traffic and election-turnout data from multiple sources to investigate potential relationships and identify anomalous turnout patterns using regression-based models. Implemented the analysis in Python.</p>
           </div>
-          <div class="note"><p>Econometrics</p></div>
+          <div class="note"><p>Python, regression</p></div>
         </article>
       </div>
     </section>
@@ -175,22 +227,33 @@
 
         <div class="entry">
           <div class="entry-main">
-            <p class="gpa">Overall GPA: <strong>19.33 / 20.00</strong></p>
+            <p class="gpa">Overall GPA: <strong>19.33 / 20.00</strong>. For my class of students, the official transcript reports average GPAs of 16.18 in the department and 16.01 in the university.</p>
             <h3 class="sub">Selected coursework</h3>
             <table class="courses">
-              <caption>Courses relevant to management, economics, quantitative methods, and computing. Grades are out of 20.</caption>
+              <caption>Courses relevant to management, economics, quantitative methods, and computing. Grades are out of 20, and the passing grade is 10.</caption>
               <tbody>
                 <tr><th scope="rowgroup" colspan="2">Optimization and stochastic models</th></tr>
                 <tr><th scope="row">Operations Research I</th><td>19.9</td></tr>
                 <tr><th scope="row">Operations Research II</th><td>20.0</td></tr>
                 <tr><th scope="row">Stochastic Processes</th><td>20.0</td></tr>
+                <tr><th scope="row">Probability Models &amp; Queueing</th><td>20.0</td></tr>
                 <tr><th scope="row">Systems Analysis I</th><td>20.0</td></tr>
               </tbody>
               <tbody>
                 <tr><th scope="rowgroup" colspan="2">Statistics and data</th></tr>
+                <tr><th scope="row">Probability &amp; Applications</th><td>18.7</td></tr>
                 <tr><th scope="row">Engineering Statistics</th><td>19.7</td></tr>
+                <tr><th scope="row">Regression Analysis</th><td>18.3</td></tr>
                 <tr><th scope="row">Econometrics</th><td>20.0</td></tr>
                 <tr><th scope="row">Data Mining &amp; Applications</th><td>20.0</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="2">Mathematics and computer science</th></tr>
+                <tr><th scope="row">Mathematical Analysis I</th><td>20.0</td></tr>
+                <tr><th scope="row">Linear Algebra I</th><td>18.5</td></tr>
+                <tr><th scope="row">Numerical Analysis I</th><td>18.1</td></tr>
+                <tr><th scope="row">Data Structures</th><td>20.0</td></tr>
+                <tr><th scope="row">Analysis of Algorithms</th><td>19.3</td></tr>
               </tbody>
               <tbody>
                 <tr><th scope="rowgroup" colspan="2">Economics and accounting</th></tr>
@@ -199,13 +262,13 @@
                 <tr><th scope="row">Basic &amp; Cost Accounting</th><td>20.0</td></tr>
               </tbody>
               <tbody>
-                <tr><th scope="rowgroup" colspan="2">Production and management</th></tr>
+                <tr><th scope="rowgroup" colspan="2">Production and information systems</th></tr>
                 <tr><th scope="row">Production Planning</th><td>20.0</td></tr>
                 <tr><th scope="row">Production &amp; Inventory Control I</th><td>19.3</td></tr>
                 <tr><th scope="row">Management Information Systems</th><td>20.0</td></tr>
-                <tr><th scope="row">Principles of Management</th><td>18.2</td></tr>
               </tbody>
             </table>
+            <p class="in-progress"><strong>In progress, Fall 2026:</strong> Machine Learning System Design, Mathematical Logic, Operating Systems I, Project Control.</p>
           </div>
         </div>
       </div>
@@ -259,8 +322,9 @@
       <div class="wrap">
         <h2 id="h-skills">Skills and languages</h2>
         <dl class="rows">
+          <div><dt>Methods</dt><dd>Mixed-integer linear programming, Bayesian optimization, regression (OLS and 2SLS), system dynamics, machine learning (XGBoost, clustering), simulation</dd></div>
           <div><dt>Programming</dt><dd>Python, Java, SQL, MATLAB, Stata</dd></div>
-          <div><dt>Tools</dt><dd>Git, GitHub, Visual Paradigm, LaTeX</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub, LaTeX, Django, Vue.js, Visual Paradigm, Figma</dd></div>
           <div><dt>Languages</dt><dd>Persian (native)<br>English: TOEFL iBT 5.0 of 6.0 (Reading 4.5, Listening 6.0, Writing 5.5, Speaking 4.5)</dd></div>
         </dl>
       </div>
@@ -271,6 +335,7 @@
         <h2 id="h-contact">Contact</h2>
         <p class="contact-intro">For academic, research, and professional inquiries, feel free to contact me.</p>
         <dl class="rows">
+          <div><dt>Name</dt><dd>Mohammad Erfan Amoo (given name Mohammad Erfan, surname Amoo). I go by Erfan.</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com</a></dd></div>
           <div><dt>CV</dt><dd><a href="assets/Erfan_Amoo_CV.pdf">Download as PDF</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/erfan-amoo/" target="_blank" rel="noopener noreferrer">linkedin.com/in/erfan-amoo</a></dd></div>

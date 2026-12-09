@@ -189,7 +189,7 @@ main a.btn:hover {
   align-items: start;
 }
 h1 {
-  font-size: clamp(3.1rem, 9.5vw, 5.4rem);
+  font-size: clamp(2rem, 9vw, 4.4rem);
   font-weight: 340;
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -324,6 +324,38 @@ figcaption {
 }
 figcaption strong { color: var(--ink); font-weight: 600; }
 
+/* "How this figure relates to my thesis" */
+.how {
+  max-width: var(--text);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.how summary {
+  cursor: pointer;
+  font: 600 0.9375rem var(--sans);
+}
+.how[open] summary { margin-bottom: 1rem; }
+.how p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.how p + p, .how dl + p { margin-top: 0.85rem; }
+.how .map {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.how .map div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.how .map dt { font: 600 0.8125rem/1.6 var(--sans); }
+
 /* Key facts */
 .facts {
   display: grid;
@@ -379,6 +411,29 @@ h2 {
   text-wrap: balance;
 }
 .entry.is-featured h3 { font-size: 1.6rem; }
+.entry h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.entry h4 + p { font-size: 0.9688rem; }
+h3.group {
+  margin: 0.75rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 0.9375rem var(--sans);
+}
+h2 + h3.group { margin-top: 0; }
+.in-progress {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.in-progress strong { color: var(--ink); font-weight: 600; }
 .entry p + p { margin-top: 0.75rem; }
 .entry-main > p:last-child { margin-bottom: 0; }
 
@@ -499,7 +554,7 @@ h3.sub {
   .facts { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
   .facts div, .facts div + div { padding-inline: 0; border-left: 0; }
   .facts div + div { padding-top: 1.25rem; border-top: 1px solid var(--line); }
-  .rows div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .rows div, .how .map div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
   .actions { flex-direction: column; align-items: flex-start; }
 }
 
