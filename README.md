@@ -10,15 +10,17 @@ A static academic website for GitHub Pages. No build step.
 - `assets/Erfan_Amoo_CV.pdf`: the CV linked from the page.
 - `assets/profile.jpg`: the portrait (cropped by CSS; any roughly square photo with the face near the center works).
 - `assets/og.png` and `assets/favicon.svg`: the link preview image and the browser tab icon.
-- `assets/fonts/`: self-hosted Literata and Instrument Sans (SIL Open Font License, licenses included).
+- `assets/*.woff2` and `assets/LICENSE-*.txt`: self-hosted Literata and Instrument Sans fonts (SIL Open Font License, licenses included).
 
 ## Update the website
 
-1. In your GitHub repository, choose **Add file → Upload files**.
-2. Upload `index.html`, `style.css`, and the entire `assets` folder (including the `fonts` folder inside it).
-3. Commit to `main`. GitHub Pages republishes after each commit.
+Extract the ZIP on your computer first. You will upload individual files, not folders.
 
-Do not upload the outer ZIP itself. Extract it first.
+1. In your repository, open the `assets` folder, then choose **Add file → Upload files**. Drag in every file from the extracted `assets` folder (including the CV PDF), and commit.
+2. Go back to the repository's main page, choose **Add file → Upload files**, drag in `index.html`, `style.css`, and `README.md`, and commit.
+3. Wait a minute or two for GitHub Pages to republish, then hard-refresh the site.
+
+Do the `assets` step first. The new `index.html` needs those files, so uploading it last keeps the live site from breaking between commits.
 
 ## Common edits
 
