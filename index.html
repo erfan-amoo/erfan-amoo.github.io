@@ -3,256 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mohammad Erfan Amoo — Industrial Engineering and Computer Science student at Sharif University of Technology.">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>Mohammad Erfan Amoo | Academic & Professional Profile</title>
+  <title>Mohammad Erfan Amoo | Industrial Engineering and Computer Science, Sharif University of Technology</title>
+  <meta name="description" content="Mohammad Erfan Amoo studies decision-making under uncertainty: operations research, optimization, and data-driven methods. Industrial Engineering and Computer Science, Sharif University of Technology.">
+  <link rel="canonical" href="https://erfan-amoo.github.io/">
+  <meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1226" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohammad Erfan Amoo">
+  <meta property="og:description" content="Industrial Engineering and Computer Science at Sharif University of Technology. Research interests: operations research, optimization under uncertainty, and data-driven decision-making.">
+  <meta property="og:url" content="https://erfan-amoo.github.io/">
+  <meta property="og:image" content="https://erfan-amoo.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohammad Erfan Amoo, Industrial Engineering and Computer Science, Sharif University of Technology">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohammad Erfan Amoo",
+    "url": "https://erfan-amoo.github.io/",
+    "email": "mailto:erf.amoo@gmail.com",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Sharif University of Technology" },
+    "knowsAbout": ["Operations research", "Optimization under uncertainty", "Management analytics", "Data-driven decision-making", "Financial engineering"],
+    "sameAs": ["https://www.linkedin.com/in/erfan-amoo/", "https://github.com/erfan-amoo"]
+  }
+  </script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Mohammad Erfan Amoo, home">EA<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#work">Projects</a>
-      <a href="#honors">Honors</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="#top">Erfan Amoo</a>
+      <nav aria-label="Sections">
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#honors">Honors</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">ACADEMIC &amp; PROFESSIONAL PROFILE</p>
-        <h1>Mohammad Erfan<br><span>Amoo</span></h1>
-        <p class="lead">Industrial Engineering &amp; Computer Science<br>Sharif University of Technology</p>
-        <p class="intro">My academic interests include management analytics, operations research, and data-driven decision-making. I am particularly interested in how analytical methods can support decisions under uncertainty.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#about">Explore my profile</a>
-          <a class="button secondary" href="assets/Erfan_Amoo_CV.pdf">Download CV <span aria-hidden="true">↗</span></a>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="name"><span>Mohammad</span> <span>Erfan Amoo</span></h1>
+            <p class="statement">I study how to make good decisions when the outcome is uncertain.</p>
+            <p class="descriptor">Undergraduate student in Industrial Engineering and Computer Science at Sharif University of Technology. Graduating January 2027 and applying to graduate programs.</p>
+            <div class="actions">
+              <a class="btn" href="assets/Erfan_Amoo_CV.pdf">Download CV</a>
+              <a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com</a>
+            </div>
+          </div>
+          <figure class="portrait">
+            <img src="assets/profile.jpg" alt="Portrait of Mohammad Erfan Amoo" width="512" height="512" decoding="async">
+          </figure>
         </div>
+
+        <figure class="figure" aria-labelledby="fig1-caption">
+          <div class="plot" id="plot" role="img" aria-label="Figure 1. An interactive plot showing Bayesian optimization on an illustrative objective."></div>
+          <noscript><p class="noscript">This figure is interactive and needs JavaScript.</p></noscript>
+          <div class="fig-bar">
+            <div class="controls">
+              <button type="button" class="ctl ctl-main" id="btn-next">Evaluate next best point</button>
+              <button type="button" class="ctl" id="btn-reset">Start over</button>
+            </div>
+            <dl class="readout">
+              <div><dt>Evaluations</dt><dd id="out-n">2</dd></div>
+              <div><dt>Best value found</dt><dd id="out-best">0.00</dd></div>
+              <div><dt>True maximum</dt><dd id="out-max">0.00</dd></div>
+            </dl>
+          </div>
+          <p class="sr-only" role="status" id="status"></p>
+          <ul class="legend" aria-label="Legend">
+            <li><i class="sw sw-mean"></i>Model's estimate</li>
+            <li><i class="sw sw-band"></i>Model's uncertainty</li>
+            <li><i class="sw sw-true"></i>True objective, hidden from the model</li>
+            <li><i class="sw sw-pt"></i>Evaluation</li>
+            <li><i class="sw sw-next"></i>Next best point</li>
+          </ul>
+          <figcaption id="fig1-caption"><strong>Figure 1.</strong> Finding the best setting of one parameter when every evaluation is costly. Click the plot to evaluate the objective at that point, or let the model choose. The objective is illustrative, not real data. It is a miniature of the method behind my thesis, described below.</figcaption>
+        </figure>
+
+        <dl class="facts">
+          <div><dt>Overall GPA</dt><dd>19.33<span> / 20</span></dd></div>
+          <div><dt>Rank in Industrial Engineering</dt><dd>2nd<span> of 82</span></dd></div>
+          <div><dt>National Industrial Engineering Olympiad, 2025</dt><dd>Silver medal</dd></div>
+        </dl>
       </div>
-      <aside class="hero-card" aria-label="Academic profile highlights">
-        <div class="portrait">
-          <img src="assets/profile.jpg" alt="Portrait of Mohammad Erfan Amoo"
-               onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')">
-          <span class="portrait-fallback" aria-hidden="true">EA</span>
-        </div>
-        <p class="card-label">UNIVERSITY</p>
-        <p class="card-main">Sharif University<br>of Technology</p>
-        <div class="card-rule"></div>
-        <div class="stats">
-          <div><strong>19.33/20</strong><span>Overall GPA</span></div>
-          <div><strong>2nd / 82</strong><span>IE cohort rank</span></div>
-        </div>
-        <div class="card-rule"></div>
-        <p class="card-label">EXPECTED GRADUATION</p>
-        <p class="card-main">January 2027</p>
-      </aside>
     </section>
 
-    <section class="highlights" aria-label="Selected achievements">
-      <div><strong>19.33/20</strong><span>Overall GPA</span></div>
-      <div><strong>2nd of 82</strong><span>Industrial Engineering cohort</span></div>
-      <div><strong>Silver Medal</strong><span>National Industrial Engineering Olympiad · 2025</span></div>
+    <section class="sec" id="research" aria-labelledby="h-research">
+      <div class="wrap">
+        <h2 id="h-research">Research</h2>
+
+        <div class="entry">
+          <div class="entry-main">
+            <p>My research interests are management analytics, operations research, data-driven decision-making, optimization under uncertainty, and financial engineering. I want to understand how analytical methods can support managerial and operational decisions when information is incomplete.</p>
+          </div>
+        </div>
+
+        <article class="entry is-featured">
+          <div class="entry-main">
+            <h3>Contextual Optimization of Algorithmic Trading Strategy Parameters</h3>
+            <p>How should the parameters of a trading strategy change with market conditions? This thesis investigates contextual optimization of those parameters, using Bayesian optimization and contextual bandit methods to combine simulation results from historical market data with limited feedback from live trading.</p>
+            <p class="methods"><strong>Methods</strong>Bayesian optimization, contextual bandits, simulation with historical market data</p>
+            <!-- Add a link when you have one: <p class="methods"><strong>Read</strong><a href="assets/thesis-proposal.pdf">Thesis proposal (PDF)</a></p> -->
+          </div>
+          <div class="note">
+            <p>Bachelor's thesis, in progress.</p>
+            <p>Advisor: <a href="https://sina.sharif.edu/~eshghi" target="_blank" rel="noopener noreferrer">Prof. Kourosh Eshghi</a></p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h3>System Dynamics Modeling of Migration in Developing Countries</h3>
+            <p>Developed and simulated a system dynamics model to analyze migration processes in developing countries and investigate the behavior of the system over time.</p>
+          </div>
+          <div class="note"><p>System dynamics</p></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h3>Factory Facility Layout Analysis and Improvement</h3>
+            <p>Conducted an on-site analysis of the facility layout at a manufacturing company specializing in foam products. Mapped the existing arrangement and developed recommendations to improve operational efficiency and reduce internal material transportation.</p>
+          </div>
+          <div class="note"><p>Facility layout</p></div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h3>Econometric Analysis of Air Pollution and Traffic Violations</h3>
+            <p>Estimated the effect of air pollution on speeding violations using OLS and 2SLS, with wind speed as an instrumental variable to address potential endogeneity.</p>
+          </div>
+          <div class="note"><p>Econometrics</p></div>
+        </article>
+      </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">01 / ABOUT</p>
-        <h2>About me</h2>
-      </div>
-      <div class="section-body">
-        <p>I am an undergraduate student at Sharif University of Technology, pursuing bachelor's degrees in Industrial Engineering and Computer Science. My academic background combines quantitative problem-solving, programming, and the study of organizational and operational decisions.</p>
-        <p>My academic interests include management analytics, operations research, data-driven decision-making, and optimization under uncertainty. I am interested in applying analytical methods to practical managerial and operational problems.</p>
-      </div>
-    </section>
+    <section class="sec" id="education" aria-labelledby="h-education">
+      <div class="wrap">
+        <h2 id="h-education">Education</h2>
 
-    <section class="section shaded" id="education">
-      <div class="section-heading">
-        <p class="eyebrow">02 / EDUCATION</p>
-        <h2>Education</h2>
-      </div>
-      <div class="section-body">
-        <article class="timeline-item">
-          <div class="timeline-date">Sep 2021 — Jan 2027<br><span>Expected</span></div>
-          <div>
+        <article class="entry">
+          <div class="entry-main">
             <h3>Bachelor of Science in Industrial Engineering</h3>
-            <p class="institution">Sharif University of Technology</p>
-            <p class="muted">Department of Industrial Engineering · Tehran, Iran</p>
+            <p>Sharif University of Technology, Department of Industrial Engineering, Tehran, Iran</p>
           </div>
+          <div class="note date"><p>Sep 2021 to Jan 2027 (expected)</p></div>
         </article>
-        <article class="timeline-item">
-          <div class="timeline-date">Sep 2023 — Jan 2027<br><span>Expected</span></div>
-          <div>
+
+        <article class="entry">
+          <div class="entry-main">
             <h3>Bachelor of Science in Computer Science</h3>
-            <p class="institution">Sharif University of Technology</p>
-            <p class="muted">Department of Mathematical Sciences · Tehran, Iran</p>
+            <p>Sharif University of Technology, Department of Mathematical Sciences, Tehran, Iran</p>
           </div>
+          <div class="note date"><p>Sep 2023 to Jan 2027 (expected)</p></div>
         </article>
-        <p class="gpa-line">Overall GPA: <strong>19.33/20.00</strong></p>
-      </div>
-    </section>
 
-    <section class="section" id="interests">
-      <div class="section-heading">
-        <p class="eyebrow">03 / INTERESTS</p>
-        <h2>Areas of interest</h2>
-      </div>
-      <div class="section-body">
-        <div class="tag-list">
-          <span>Management Analytics</span>
-          <span>Data-Driven Decision-Making</span>
-          <span>Operations Research</span>
-          <span>Optimization Under Uncertainty</span>
-          <span>Financial Engineering</span>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="gpa">Overall GPA: <strong>19.33 / 20.00</strong></p>
+            <h3 class="sub">Selected coursework</h3>
+            <table class="courses">
+              <caption>Courses relevant to management, economics, quantitative methods, and computing. Grades are out of 20.</caption>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="2">Optimization and stochastic models</th></tr>
+                <tr><th scope="row">Operations Research I</th><td>19.9</td></tr>
+                <tr><th scope="row">Operations Research II</th><td>20.0</td></tr>
+                <tr><th scope="row">Stochastic Processes</th><td>20.0</td></tr>
+                <tr><th scope="row">Systems Analysis I</th><td>20.0</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="2">Statistics and data</th></tr>
+                <tr><th scope="row">Engineering Statistics</th><td>19.7</td></tr>
+                <tr><th scope="row">Econometrics</th><td>20.0</td></tr>
+                <tr><th scope="row">Data Mining &amp; Applications</th><td>20.0</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="2">Economics and accounting</th></tr>
+                <tr><th scope="row">General Economics</th><td>19.9</td></tr>
+                <tr><th scope="row">Engineering Economy</th><td>20.0</td></tr>
+                <tr><th scope="row">Basic &amp; Cost Accounting</th><td>20.0</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="rowgroup" colspan="2">Production and management</th></tr>
+                <tr><th scope="row">Production Planning</th><td>20.0</td></tr>
+                <tr><th scope="row">Production &amp; Inventory Control I</th><td>19.3</td></tr>
+                <tr><th scope="row">Management Information Systems</th><td>20.0</td></tr>
+                <tr><th scope="row">Principles of Management</th><td>18.2</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section shaded" id="work">
-      <div class="section-heading">
-        <p class="eyebrow">04 / SELECTED WORK</p>
-        <h2>Projects &amp; research</h2>
-      </div>
-      <div class="section-body">
-        <article class="project">
-          <div class="project-topline"><span class="project-type">BACHELOR'S THESIS</span><span class="project-status">Ongoing</span></div>
-          <h3>Contextual Optimization of Algorithmic Trading Strategy Parameters</h3>
-          <p class="project-meta">Advisor: <a href="https://sina.sharif.edu/~eshghi" target="_blank" rel="noopener noreferrer">Prof. Kourosh Eshghi</a></p>
-          <p>Investigating contextual optimization of algorithmic trading strategy parameters under varying market conditions. Exploring Bayesian optimization and contextual bandit methods to combine simulation results generated using historical market data with limited feedback from live trading.</p>
-        </article>
+    <section class="sec" id="honors" aria-labelledby="h-honors">
+      <div class="wrap">
+        <h2 id="h-honors">Honors</h2>
 
-        <article class="project">
-          <div class="project-topline"><span class="project-type">SYSTEM DYNAMICS</span></div>
-          <h3>System Dynamics Modeling of Migration in Developing Countries</h3>
-          <p>Developed and simulated a system dynamics model to analyze migration processes in developing countries and investigate the behavior of the system over time.</p>
-        </article>
-
-        <article class="project">
-          <div class="project-topline"><span class="project-type">FACILITY LAYOUT</span></div>
-          <h3>Factory Facility Layout Analysis and Improvement</h3>
-          <p>Conducted an on-site analysis of the facility layout at a manufacturing company specializing in foam products. Mapped the existing arrangement and developed recommendations to improve operational efficiency and reduce internal material transportation.</p>
-        </article>
-
-        <article class="project">
-          <div class="project-topline"><span class="project-type">ECONOMETRICS</span></div>
-          <h3>Econometric Analysis of Air Pollution and Traffic Violations</h3>
-          <p>Estimated the effect of air pollution on speeding violations using OLS and 2SLS, with wind speed as an instrumental variable to address potential endogeneity.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="coursework">
-      <div class="section-heading">
-        <p class="eyebrow">05 / COURSEWORK</p>
-        <h2>Selected coursework</h2>
-      </div>
-      <div class="section-body">
-        <p class="muted coursework-intro">Selected courses relevant to management, economics, quantitative methods, and computing. All grades are out of 20.</p>
-        <div class="course-grid">
-          <div class="course"><span>Operations Research I</span><strong>19.9</strong></div>
-          <div class="course"><span>Operations Research II</span><strong>20.0</strong></div>
-          <div class="course"><span>Stochastic Processes</span><strong>20.0</strong></div>
-          <div class="course"><span>Systems Analysis I</span><strong>20.0</strong></div>
-          <div class="course"><span>Econometrics</span><strong>20.0</strong></div>
-          <div class="course"><span>Engineering Statistics</span><strong>19.7</strong></div>
-          <div class="course"><span>Data Mining &amp; Applications</span><strong>20.0</strong></div>
-          <div class="course"><span>Management Information Systems</span><strong>20.0</strong></div>
-          <div class="course"><span>Production Planning</span><strong>20.0</strong></div>
-          <div class="course"><span>Production &amp; Inventory Control I</span><strong>19.3</strong></div>
-          <div class="course"><span>General Economics</span><strong>19.9</strong></div>
-          <div class="course"><span>Engineering Economy</span><strong>20.0</strong></div>
-          <div class="course"><span>Basic &amp; Cost Accounting</span><strong>20.0</strong></div>
-          <div class="course"><span>Principles of Management</span><strong>18.2</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section shaded" id="honors">
-      <div class="section-heading">
-        <p class="eyebrow">06 / HONORS</p>
-        <h2>Honors &amp; awards</h2>
-      </div>
-      <div class="section-body">
-        <article class="honor">
-          <div class="honor-year">2026</div>
-          <div>
-            <h3>Industrial Engineering Cohort Rank — 2nd of 82</h3>
+        <article class="entry">
+          <div class="entry-main">
+            <h3>Industrial Engineering cohort rank: 2nd of 82</h3>
             <p>The university reports cohort rank only within the primary major (Industrial Engineering).</p>
           </div>
+          <div class="note date"><p>2026</p></div>
         </article>
-        <article class="honor">
-          <div class="honor-year">2025</div>
-          <div>
-            <h3>Silver Medal — National Industrial Engineering Olympiad</h3>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h3>Silver Medal, National Industrial Engineering Olympiad</h3>
             <p><a href="https://www.ie.sharif.ir/en/w/national-achievement-by-sharif-university-of-technology-students-in-the-1404-2025-national-scientific-olympiad" target="_blank" rel="noopener noreferrer">Highest medal awarded</a> in the 2025 competition, covering core areas including operations research, probability and statistics, and engineering economics.</p>
           </div>
+          <div class="note date"><p>2025</p></div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="section-heading">
-        <p class="eyebrow">07 / EXPERIENCE &amp; SERVICE</p>
-        <h2>Teaching &amp; volunteering</h2>
-      </div>
-      <div class="section-body">
-        <article class="experience-item">
-          <div class="experience-date">2023</div>
-          <div>
-            <h3>Teaching Assistant — Principles of Economics</h3>
-            <p class="institution">Sharif University of Technology</p>
-            <p class="muted">Instructor: <a href="https://sharif.edu/~ebrahimnejad" target="_blank" rel="noopener noreferrer">Prof. Ali Ebrahimnejad</a></p>
-            <p>Designed and graded selected course assignments.</p>
+    <section class="sec" id="teaching" aria-labelledby="h-teaching">
+      <div class="wrap">
+        <h2 id="h-teaching">Teaching and mentoring</h2>
+
+        <article class="entry">
+          <div class="entry-main">
+            <h3>Teaching Assistant, Principles of Economics</h3>
+            <p>Sharif University of Technology. Instructor: <a href="https://sharif.edu/~ebrahimnejad" target="_blank" rel="noopener noreferrer">Prof. Ali Ebrahimnejad</a>. Designed and graded selected course assignments.</p>
           </div>
+          <div class="note date"><p>2023</p></div>
         </article>
-        <article class="experience-item">
-          <div class="experience-date">2023</div>
-          <div>
+
+        <article class="entry">
+          <div class="entry-main">
             <h3>Mathematical Modeling &amp; Optimization Workshop</h3>
-            <p class="institution">Rasta Scientific Association</p>
-            <p>Contributed to designing and mentoring a mathematical modeling and optimization workshop for high-school students.</p>
+            <p>Rasta Scientific Association. Contributed to designing and mentoring a mathematical modeling and optimization workshop for high-school students.</p>
           </div>
+          <div class="note date"><p>2023</p></div>
         </article>
       </div>
     </section>
 
-    <section class="section shaded" id="skills">
-      <div class="section-heading">
-        <p class="eyebrow">08 / SKILLS</p>
-        <h2>Technical skills &amp; languages</h2>
-      </div>
-      <div class="section-body">
-        <div class="skill-row"><h3>Programming</h3><p>Python, Java, SQL, MATLAB, Stata</p></div>
-        <div class="skill-row"><h3>Tools</h3><p>Git, GitHub, Visual Paradigm, LaTeX</p></div>
-        <div class="skill-row"><h3>Languages</h3><p>Persian — Native<br>English — TOEFL iBT 5.0/6.0 (Reading 4.5, Listening 6.0, Writing 5.5, Speaking 4.5)</p></div>
+    <section class="sec" id="skills" aria-labelledby="h-skills">
+      <div class="wrap">
+        <h2 id="h-skills">Skills and languages</h2>
+        <dl class="rows">
+          <div><dt>Programming</dt><dd>Python, Java, SQL, MATLAB, Stata</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub, Visual Paradigm, LaTeX</dd></div>
+          <div><dt>Languages</dt><dd>Persian (native)<br>English: TOEFL iBT 5.0 of 6.0 (Reading 4.5, Listening 6.0, Writing 5.5, Speaking 4.5)</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">09 / CONTACT</p>
-        <h2>Get in touch</h2>
-      </div>
-      <div class="section-body">
-        <p>For academic, research, and professional inquiries, feel free to contact me.</p>
-        <div class="contact-links">
-          <a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com <span>↗</span></a>
-          <a href="https://www.linkedin.com/in/erfan-amoo/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-          <a href="https://github.com/erfan-amoo" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-        </div>
+    <section class="sec" id="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <h2 id="h-contact">Contact</h2>
+        <p class="contact-intro">For academic, research, and professional inquiries, feel free to contact me.</p>
+        <dl class="rows">
+          <div><dt>Email</dt><dd><a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com</a></dd></div>
+          <div><dt>CV</dt><dd><a href="assets/Erfan_Amoo_CV.pdf">Download as PDF</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/erfan-amoo/" target="_blank" rel="noopener noreferrer">linkedin.com/in/erfan-amoo</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/erfan-amoo" target="_blank" rel="noopener noreferrer">github.com/erfan-amoo</a></dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>© <span id="year">2026</span> Mohammad Erfan Amoo</span>
-    <a href="#home">Back to top ↑</a>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>&copy; <span id="year">2026</span> Mohammad Erfan Amoo</span>
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

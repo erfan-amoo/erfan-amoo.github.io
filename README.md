@@ -1,42 +1,37 @@
-# Mohammad Erfan Amoo — Personal Website
+# Mohammad Erfan Amoo: Personal Website
 
-A minimalist academic and professional website for GitHub Pages.
+A static academic website for GitHub Pages. No build step.
 
-## Upload / update the website
+## Files
 
-If the repository `erfan-amoo.github.io` already exists:
+- `index.html`: all page content.
+- `style.css`: layout, colors, and typography (light and dark mode, print styles).
+- `assets/site.js`: the interactive Figure 1, the navigation highlight, and the footer year.
+- `assets/Erfan_Amoo_CV.pdf`: the CV linked from the page.
+- `assets/profile.jpg`: the portrait (cropped by CSS; any roughly square photo with the face near the center works).
+- `assets/og.png` and `assets/favicon.svg`: the link preview image and the browser tab icon.
+- `assets/fonts/`: self-hosted Literata and Instrument Sans (SIL Open Font License, licenses included).
 
-1. Download and extract this ZIP on your computer.
-2. Open the extracted folder.
-3. In your GitHub repository, choose **Add file → Upload files**.
-4. Upload the updated `index.html`, `style.css`, and the entire `assets` folder.
-5. When GitHub asks whether to replace existing files, keep the new versions.
-6. Add a commit message such as `Update personal website` and commit to `main`.
+## Update the website
 
-Do not upload the outer ZIP itself as the website. GitHub Pages needs the extracted files.
+1. In your GitHub repository, choose **Add file → Upload files**.
+2. Upload `index.html`, `style.css`, and the entire `assets` folder (including the `fonts` folder inside it).
+3. Commit to `main`. GitHub Pages republishes after each commit.
 
-## Add your CV
+Do not upload the outer ZIP itself. Extract it first.
 
-Put your CV PDF inside `assets` and name it exactly:
+## Common edits
 
-`Erfan_Amoo_CV.pdf`
-
-The existing Download CV link points to `assets/Erfan_Amoo_CV.pdf`.
-
-## Add your portrait
-
-Put a portrait photo inside `assets` and name it exactly:
-
-`profile.jpg`
-
-The photo appears in the profile card on the homepage. A clear, vertical head-and-shoulders JPG works well. The layout crops it to fit a 4:5 portrait frame. If the file is not present, the site displays an initials fallback.
+- **Replace the CV:** put the new PDF in `assets` named exactly `Erfan_Amoo_CV.pdf`.
+- **Add project links:** in `index.html`, the thesis entry has a commented-out example line. Copy it, remove the comment markers, and point it at a PDF in `assets`.
+- **Change the statement under the name:** edit the `statement` paragraph in `index.html`. It is reused in the page description and in `assets/og.png`, so update those too if you change it.
 
 ## Publish
 
-The repository should be named `erfan-amoo.github.io`. In **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages republishes changes after each commit.
+The repository must be named `erfan-amoo.github.io`. In **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
 Website URL: https://erfan-amoo.github.io
 
 ## Contact details
 
-The site currently displays the email and LinkedIn links from your CV. Your phone number is intentionally omitted.
+The site displays the email, LinkedIn, and GitHub links from your CV. Your phone number is intentionally omitted.
