@@ -238,6 +238,34 @@ h1 span { display: block; }
   padding-top: 1rem;
   border-top: 2px solid var(--ink);
 }
+.ctx {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.ctx-label { font: 600 0.875rem var(--sans); }
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.seg {
+  padding: 0.45rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.875rem var(--sans);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.seg + .seg { border-left: 1px solid var(--ink); }
+.seg:hover { background: var(--band); }
+.seg[aria-pressed="true"] { background: var(--ink); color: var(--field); }
+.seg:focus-visible { outline-offset: -3px; }
+.ctx-hint { color: var(--muted); font: 0.8125rem var(--sans); }
 .plot {
   position: relative;
   width: 100%;
@@ -260,6 +288,7 @@ h1 span { display: block; }
 .s-true { fill: none; stroke: var(--true); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .s-mean { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; }
 .s-pt { fill: var(--ink); stroke: var(--field); stroke-width: 2; }
+.s-other { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
 .s-next { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
 .s-acq-fill { fill: var(--amber); fill-opacity: 0.2; }
 .s-acq { fill: none; stroke: var(--amber); stroke-width: 1.75; }
@@ -313,6 +342,7 @@ h1 span { display: block; }
 .sw-band { width: 1.5rem; height: 0.7rem; background: var(--band); }
 .sw-true { width: 1.5rem; border-top: 2px dashed var(--true); }
 .sw-pt { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--ink); }
+.sw-other { width: 2px; height: 0.75rem; margin-inline: 0.3rem; background: var(--muted); }
 .sw-next { width: 1.5rem; border-top: 2px dotted var(--amber); }
 
 figcaption {
@@ -451,6 +481,7 @@ h2 + h3.group { margin-top: 0; }
   color: var(--muted);
   font: 0.875rem/1.5 var(--sans);
 }
+.methods + .methods { margin-top: 0.15rem; }
 .methods strong {
   margin-right: 0.5rem;
   color: var(--ink);

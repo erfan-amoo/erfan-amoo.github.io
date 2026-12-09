@@ -6,7 +6,7 @@ A static academic website for GitHub Pages. No build step.
 
 - `index.html`: all page content.
 - `style.css`: layout, colors, and typography (light and dark mode, print styles).
-- `assets/site.js`: the interactive Figure 1, the navigation highlight, and the footer year.
+- `assets/site.js`: the interactive Figure 1 (with its calm and volatile market conditions), the navigation highlight, and the footer year.
 - `assets/Erfan_Amoo_CV.pdf`: the CV linked from the page.
 - `assets/profile.jpg`: the portrait (cropped by CSS; any roughly square photo with the face near the center works).
 - `assets/og.png` and `assets/favicon.svg`: the link preview image and the browser tab icon.
@@ -34,4 +34,4 @@ Website URL: https://erfan-amoo.github.io
 
 ## Contact details
 
-The site displays the email, LinkedIn, and GitHub links from your CV. Your phone number is intentionally omitted.
+The page itself shows your email, LinkedIn, and GitHub links. Everything inside `assets/Erfan_Amoo_CV.pdf` is also public, because the page links to it. Check the PDF before you upload it, and remove anything you do not want on the open web (for example, a phone number).

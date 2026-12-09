@@ -64,7 +64,7 @@
           <div class="hero-copy">
             <h1 id="name"><span>Mohammad Erfan</span> <span>Amoo</span></h1>
             <p class="statement">I study how to make good decisions when the outcome is uncertain.</p>
-            <p class="descriptor">Undergraduate student in Industrial Engineering and Computer Science at Sharif University of Technology. Graduating January 2027 and applying to graduate programs.</p>
+            <p class="descriptor">Undergraduate student in Industrial Engineering and Computer Science at Sharif University of Technology. Graduating January 2027.</p>
             <div class="actions">
               <a class="btn" href="assets/Erfan_Amoo_CV.pdf">Download CV</a>
               <a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com</a>
@@ -76,7 +76,15 @@
         </div>
 
         <figure class="figure" aria-labelledby="fig1-caption">
-          <div class="plot" id="plot" role="img" aria-label="Figure 1. An interactive plot showing Bayesian optimization on an illustrative objective."></div>
+          <div class="ctx" role="group" aria-labelledby="ctx-label">
+            <span class="ctx-label" id="ctx-label">Market condition</span>
+            <span class="seg-group">
+              <button type="button" class="seg" data-ctx="0" aria-pressed="true">Calm</button>
+              <button type="button" class="seg" data-ctx="1" aria-pressed="false">Volatile</button>
+            </span>
+            <span class="ctx-hint">Switch it and the best setting moves.</span>
+          </div>
+          <div class="plot" id="plot" role="img" aria-label="Figure 1. An interactive plot showing Bayesian optimization on an illustrative objective, in a calm and a volatile market condition."></div>
           <noscript><p class="noscript">This figure is interactive and needs JavaScript.</p></noscript>
           <div class="fig-bar">
             <div class="controls">
@@ -85,7 +93,7 @@
             </div>
             <dl class="readout">
               <div><dt>Evaluations</dt><dd id="out-n">2</dd></div>
-              <div><dt>Best value found</dt><dd id="out-best">0.00</dd></div>
+              <div><dt>Best observed</dt><dd id="out-best">0.00</dd></div>
               <div><dt>True maximum</dt><dd id="out-max">0.00</dd></div>
             </dl>
           </div>
@@ -95,22 +103,25 @@
             <li><i class="sw sw-band"></i>Model's uncertainty</li>
             <li><i class="sw sw-true"></i>True objective, hidden from the model</li>
             <li><i class="sw sw-pt"></i>Evaluation</li>
+            <li><i class="sw sw-other"></i>Evaluation in the other condition</li>
             <li><i class="sw sw-next"></i>Next best point</li>
           </ul>
-          <figcaption id="fig1-caption"><strong>Figure 1.</strong> Finding the best setting of one parameter when every evaluation is costly. Click the plot to evaluate the objective at that point, or let the model choose. The objective is illustrative, not real data. It is a one-parameter miniature of the problem in my thesis.</figcaption>
+          <figcaption id="fig1-caption"><strong>Figure 1.</strong> Finding the best setting of one parameter when every evaluation is costly. Click the plot to evaluate the objective there, or let the model choose. Switch the market condition: the best setting moves, and what the model learned in one condition gives it a head start in the other. The objective is illustrative, not real data, and evaluations are noisy, so an observed value can exceed the true maximum. It is a miniature of the problem in my thesis.</figcaption>
         </figure>
 
         <details class="how">
           <summary>How this figure relates to my thesis</summary>
           <p>My thesis asks which parameter settings a trading strategy should use, and how that choice should change with market conditions. Testing a setting is costly: simulations on historical data are only an approximation, and live trading gives limited feedback. So every evaluation has to count.</p>
           <p>Bayesian optimization is a standard way to spend evaluations wisely. It fits a model to the settings tried so far, then tests next where the model expects a good result or is unsure. The figure uses a Gaussian process as that model. The orange curve is its estimate plus twice its uncertainty, and the next point is where that curve peaks.</p>
+          <p>I am still learning Bayesian optimization, so this figure is a teaching illustration of the idea, not a result from my thesis.</p>
           <dl class="map">
             <div><dt>Parameter value</dt><dd>One adjustable setting of a trading strategy.</dd></div>
             <div><dt>Performance</dt><dd>The return that setting earns. Here it is a made-up curve with noise. In the thesis, returns come from simulations and from live trading.</dd></div>
-            <div><dt>Evaluation</dt><dd>One test of a setting, simulated or live.</dd></div>
+            <div><dt>Market condition</dt><dd>A stand-in for the context in my thesis. The best setting differs between a calm and a volatile market. The model treats the two as related, so tests in one inform, but do not settle, the other.</dd></div>
+            <div><dt>Evaluation</dt><dd>One test of a setting, simulated or live. Tests made in the other condition appear as small ticks on the axis.</dd></div>
             <div><dt>Shaded band</dt><dd>How unsure the model is. It narrows around settings already tested.</dd></div>
           </dl>
-          <p><strong>What the figure leaves out.</strong> It has one parameter, and the best setting never changes. In my thesis the best setting depends on market conditions, for example volatility, which is the contextual part. I am also exploring how to combine many simulated results with a few live observations, using contextual Bayesian optimization and contextual bandit methods.</p>
+          <p><strong>What the figure leaves out.</strong> It has one parameter and two made-up market conditions. In my thesis the market conditions come from real market data, such as volatility measures. I am exploring how to combine many simulated results with a few live observations, using Bayesian optimization and contextual bandit methods.</p>
         </details>
 
         <dl class="facts">
@@ -136,7 +147,8 @@
             <h3>Contextual Optimization of Algorithmic Trading Strategy Parameters</h3>
             <p>How should the parameters of a trading strategy change with market conditions? This thesis investigates contextual optimization of those parameters, exploring Bayesian optimization and contextual bandit methods to combine simulation results from historical market data with limited feedback from live trading. <a href="#plot">Figure 1</a> is a one-parameter version of this problem.</p>
             <p><strong>Progress so far.</strong> I wrote Python scripts to collect, process, and analyze historical Iranian stock market data, including bid and ask quotes, volatility measures, and other market indicators. I used the data to simulate trading strategies under different parameter configurations, and developed XGBoost models to predict the returns associated with those configurations.</p>
-            <p class="methods"><strong>Methods</strong>Python, XGBoost, Bayesian optimization, contextual bandits, simulation on historical data</p>
+            <p class="methods"><strong>Used so far</strong>Python, XGBoost, simulation on historical data</p>
+            <p class="methods"><strong>Studying</strong>Bayesian optimization, contextual bandits</p>
             <!-- Add a link when you have one: <p class="methods"><strong>Read</strong><a href="assets/thesis-proposal.pdf">Thesis proposal (PDF)</a></p> -->
           </div>
           <div class="note">
@@ -322,10 +334,10 @@
       <div class="wrap">
         <h2 id="h-skills">Skills and languages</h2>
         <dl class="rows">
-          <div><dt>Methods</dt><dd>Mixed-integer linear programming, Bayesian optimization, regression (OLS and 2SLS), system dynamics, machine learning (XGBoost, clustering), simulation</dd></div>
+          <div><dt>Methods</dt><dd>Mixed-integer linear programming, regression, system dynamics, machine learning, simulation</dd></div>
           <div><dt>Programming</dt><dd>Python, Java, SQL, MATLAB, Stata</dd></div>
           <div><dt>Tools</dt><dd>Git, GitHub, LaTeX, Django, Vue.js, Visual Paradigm, Figma</dd></div>
-          <div><dt>Languages</dt><dd>Persian (native)<br>English: TOEFL iBT 5.0 of 6.0 (Reading 4.5, Listening 6.0, Writing 5.5, Speaking 4.5)</dd></div>
+          <div><dt>Languages</dt><dd>English: TOEFL iBT 5.0 of 6.0 (Reading 4.5, Listening 6.0, Writing 5.5, Speaking 4.5)<br>Persian (native)</dd></div>
         </dl>
       </div>
     </section>
@@ -335,7 +347,6 @@
         <h2 id="h-contact">Contact</h2>
         <p class="contact-intro">For academic, research, and professional inquiries, feel free to contact me.</p>
         <dl class="rows">
-          <div><dt>Name</dt><dd>Mohammad Erfan Amoo (given name Mohammad Erfan, surname Amoo). I go by Erfan.</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:erf.amoo@gmail.com">erf.amoo@gmail.com</a></dd></div>
           <div><dt>CV</dt><dd><a href="assets/Erfan_Amoo_CV.pdf">Download as PDF</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/erfan-amoo/" target="_blank" rel="noopener noreferrer">linkedin.com/in/erfan-amoo</a></dd></div>
