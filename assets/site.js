@@ -25,7 +25,7 @@
     });
   }
 
-  /* Figure 1: Bayesian optimization on an illustrative objective */
+  /* Figure 1: Bayesian optimization on an illustrative objective, in two market conditions */
   const host = document.getElementById('plot');
   if (!host) return;
 
@@ -35,31 +35,43 @@
   const outMax = document.getElementById('out-max');
   const btnNext = document.getElementById('btn-next');
   const btnReset = document.getElementById('btn-reset');
+  const segButtons = Array.from(document.querySelectorAll('.seg'));
 
-  // The hidden objective: a global peak, a lower local peak, and a little ripple.
-  const objective = (x) =>
-    Math.exp(-(((x - 0.73) / 0.105) ** 2)) +
-    0.5 * Math.exp(-(((x - 0.27) / 0.13) ** 2)) +
-    0.08 * Math.sin(17 * x);
+  const peak = (x, centre, width) => Math.exp(-(((x - centre) / width) ** 2));
+
+  // Two made-up objectives. The best setting differs between market conditions.
+  const conditions = [
+    {
+      name: 'calm market',
+      f: (x) => peak(x, 0.73, 0.105) + 0.5 * peak(x, 0.27, 0.13) + 0.08 * Math.sin(17 * x),
+    },
+    {
+      name: 'volatile market',
+      f: (x) => 0.95 * peak(x, 0.3, 0.1) + 0.5 * peak(x, 0.78, 0.12) + 0.08 * Math.sin(17 * x + 0.8),
+    },
+  ];
 
   const GRID = 160;
   const grid = Float64Array.from({ length: GRID }, (_, i) => i / (GRID - 1));
-  const truth = Array.from(grid, objective);
-  const trueMax = Math.max(...truth);
+  const truths = conditions.map((c) => Array.from(grid, c.f));
+  const trueMax = truths.map((t) => Math.max(...t));
 
-  // Model settings (Gaussian process with a squared-exponential kernel).
+  // Model settings: a Gaussian process with a squared-exponential kernel over the
+  // parameter, multiplied by a context term so the two conditions share information.
   const LENGTH = 0.085;
   const SIGNAL_VAR = 0.2;
   const NOISE_SD = 0.03;
   const PRIOR_MEAN = 0.3;
   const BETA = 2; // how strongly the next point favours uncertain regions
+  const CONTEXT_CORR = 0.5; // how much a test in one condition tells the model about the other
   const MAX_POINTS = 40;
   const START_POINTS = [0.1, 0.5];
 
   const Y_MIN = -0.35;
   const Y_MAX = 1.3;
 
-  const kernel = (a, b) => SIGNAL_VAR * Math.exp(-((a - b) ** 2) / (2 * LENGTH * LENGTH));
+  const kernel = (a, b, ca, cb) =>
+    SIGNAL_VAR * Math.exp(-((a - b) ** 2) / (2 * LENGTH * LENGTH)) * (ca === cb ? 1 : CONTEXT_CORR);
 
   function mulberry32(seed) {
     let a = seed;
@@ -75,7 +87,9 @@
   let rng = mulberry32(11);
   const gaussian = () => Math.sqrt(-2 * Math.log(rng() + 1e-12)) * Math.cos(2 * Math.PI * rng());
 
+  let ctx = 0; // index of the market condition on screen
   let xs = [];
+  let cs = [];
   let ys = [];
   let model = null;
   let nextIndex = 0;
@@ -94,7 +108,7 @@
     const L = Array.from({ length: n }, () => new Float64Array(n));
     for (let i = 0; i < n; i++) {
       for (let j = 0; j <= i; j++) {
-        let s = kernel(xs[i], xs[j]) + (i === j ? NOISE_SD * NOISE_SD + 1e-8 : 0);
+        let s = kernel(xs[i], xs[j], cs[i], cs[j]) + (i === j ? NOISE_SD * NOISE_SD + 1e-8 : 0);
         for (let p = 0; p < j; p++) s -= L[i][p] * L[j][p];
         L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-12)) : s / L[j][j];
       }
@@ -120,7 +134,7 @@
     for (let g = 0; g < GRID; g++) {
       let m = PRIOR_MEAN;
       for (let i = 0; i < n; i++) {
-        ks[i] = kernel(grid[g], xs[i]);
+        ks[i] = kernel(grid[g], xs[i], ctx, cs[i]);
         m += ks[i] * alpha[i];
       }
       for (let i = 0; i < n; i++) {
@@ -168,7 +182,7 @@
     let real = '';
     for (let g = 0; g < GRID; g++) {
       mean += `${g ? 'L' : 'M'}${f1(X(grid[g]))},${f1(Y(mu[g]))}`;
-      real += `${g ? 'L' : 'M'}${f1(X(grid[g]))},${f1(Y(truth[g]))}`;
+      real += `${g ? 'L' : 'M'}${f1(X(grid[g]))},${f1(Y(truths[ctx][g]))}`;
     }
 
     let aMin = Infinity;
@@ -182,19 +196,24 @@
     for (let g = 0; g < GRID; g++) acqLine += `${g ? 'L' : 'M'}${f1(X(grid[g]))},${f1(A(acq[g]))}`;
     const acqArea = `${acqLine}L${f1(X(1))},${f1(acqTop + acqH)}L${f1(X(0))},${f1(acqTop + acqH)}Z`;
 
+    const axisY = padT + mainH;
     const dots = xs
-      .map((x, i) => `<circle class="s-pt" cx="${f1(X(x))}" cy="${f1(Y(ys[i]))}" r="4.5"/>`)
+      .map((x, i) => (cs[i] === ctx ? `<circle class="s-pt" cx="${f1(X(x))}" cy="${f1(Y(ys[i]))}" r="4.5"/>` : ''))
+      .join('');
+    const ticks = xs
+      .map((x, i) => (cs[i] !== ctx ? `<line class="s-other" x1="${f1(X(x))}" x2="${f1(X(x))}" y1="${axisY - 9}" y2="${axisY}"/>` : ''))
       .join('');
     const nx = f1(X(grid[nextIndex]));
 
     host.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false">
-        <text class="s-label" x="${padL}" y="14">Performance</text>
+        <text class="s-label" x="${padL}" y="14">Performance in a ${conditions[ctx].name}</text>
         <path class="s-band" d="${band}"/>
-        <line class="s-axis" x1="${padL}" x2="${width - padR}" y1="${padT + mainH}" y2="${padT + mainH}"/>
+        <line class="s-axis" x1="${padL}" x2="${width - padR}" y1="${axisY}" y2="${axisY}"/>
         <path class="s-true" d="${real}"/>
         <path class="s-mean" d="${mean}"/>
         <line class="s-next" x1="${nx}" x2="${nx}" y1="${padT}" y2="${acqTop + acqH}"/>
+        ${ticks}
         ${dots}
         <text class="s-label" x="${padL}" y="${acqTop - 12}">Where the model would look next</text>
         <path class="s-acq-fill" d="${acqArea}"/>
@@ -205,23 +224,28 @@
   }
 
   function announce() {
-    const n = xs.length;
-    const best = Math.max(...ys);
-    if (outN) outN.textContent = String(n);
-    if (outBest) outBest.textContent = best.toFixed(2);
-    if (outMax) outMax.textContent = trueMax.toFixed(2);
+    const here = ys.filter((_, i) => cs[i] === ctx);
+    const best = here.length ? Math.max(...here) : null;
+    if (outN) outN.textContent = String(here.length);
+    if (outBest) outBest.textContent = best === null ? '–' : best.toFixed(2);
+    if (outMax) outMax.textContent = trueMax[ctx].toFixed(2);
     if (statusEl) {
       statusEl.textContent =
-        `${n} evaluations. Best value found so far ${best.toFixed(2)}. True maximum ${trueMax.toFixed(2)}.`;
+        `Showing a ${conditions[ctx].name}. ${here.length} evaluations in this condition, ${xs.length} in total. ` +
+        `Best value observed here ${best === null ? 'none yet' : best.toFixed(2)}. True maximum ${trueMax[ctx].toFixed(2)}.`;
     }
-    if (btnNext) btnNext.disabled = n >= MAX_POINTS;
+    if (btnNext) btnNext.disabled = xs.length >= MAX_POINTS;
   }
 
-  function update() {
+  function refit() {
     model = fit();
     let best = 0;
     for (let g = 1; g < GRID; g++) if (model.acq[g] > model.acq[best]) best = g;
     nextIndex = best;
+  }
+
+  function update() {
+    refit();
     render();
     announce();
   }
@@ -229,7 +253,8 @@
   function evaluate(x) {
     if (xs.length >= MAX_POINTS) return;
     xs.push(x);
-    ys.push(objective(x) + NOISE_SD * gaussian());
+    cs.push(ctx);
+    ys.push(conditions[ctx].f(x) + NOISE_SD * gaussian());
   }
 
   function evaluateNextBest() {
@@ -243,11 +268,20 @@
     timer = null;
   }
 
+  function showCondition(index) {
+    ctx = index;
+    segButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.ctx) === ctx));
+    });
+  }
+
   function startOver() {
     stopAutoplay();
     rng = mulberry32(11);
     xs = [];
+    cs = [];
     ys = [];
+    showCondition(0);
     START_POINTS.forEach(evaluate);
     update();
   }
@@ -256,10 +290,7 @@
     if (reduceMotion) {
       for (let i = 0; i < steps; i++) {
         evaluate(grid[nextIndex]);
-        model = fit();
-        let best = 0;
-        for (let g = 1; g < GRID; g++) if (model.acq[g] > model.acq[best]) best = g;
-        nextIndex = best;
+        refit();
       }
       update();
       return;
@@ -287,6 +318,13 @@
   });
   if (btnNext) btnNext.addEventListener('click', () => { stopAutoplay(); evaluateNextBest(); });
   if (btnReset) btnReset.addEventListener('click', startOver);
+  segButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      stopAutoplay();
+      showCondition(Number(button.dataset.ctx));
+      update();
+    });
+  });
 
   let frame = 0;
   const redraw = () => {
@@ -298,7 +336,7 @@
 
   startOver();
 
-  // Play the first few steps when the figure scrolls into view.
+  // Play the first few steps in the calm market when the figure scrolls into view.
   const AUTOPLAY_STEPS = 6;
   if ('IntersectionObserver' in window) {
     const watch = new IntersectionObserver((entries) => {
